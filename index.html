@@ -795,6 +795,7 @@
     .buddy-svg .buddy-eyes { transform-box: fill-box; transform-origin: center; animation: buddyBlink 5.6s ease-in-out infinite; }
     .buddy-wing-l { transform-box: fill-box; transform-origin: 85% 20%; animation: wingWaveL 3.2s ease-in-out infinite; }
     .buddy-wing-r { transform-box: fill-box; transform-origin: 15% 20%; animation: wingWaveR 3.2s ease-in-out infinite; }
+    .puppy-tail { transform-box: fill-box; transform-origin: 8% 85%; animation: puppyWag 1.5s ease-in-out infinite; }
     .quiz-buddy {
       position: absolute; z-index: 3; left: -4px; top: -12px; width: 82px;
       pointer-events: none; transform-origin: 50% 92%; animation: buddyBob 3.2s ease-in-out infinite;
@@ -939,6 +940,10 @@
     @keyframes wingWaveR {
       0%, 100% { transform: rotate(0); }
       50% { transform: rotate(10deg); }
+    }
+    @keyframes puppyWag {
+      0%, 100% { transform: rotate(-7deg); }
+      50% { transform: rotate(14deg); }
     }
     @keyframes sparkPop {
       0% { opacity: 1; transform: scale(.3) translateY(8px) rotate(-20deg); }
@@ -1528,7 +1533,7 @@
       .fb-icon { width: 15px; height: 15px; font-size: 9px; }
       .feedback.is-wrong b { font-size: 13px; padding: 0 4px; }
       .keypad { gap: 5px; }
-      .key { height: 40px; border-radius: 10px; font-size: 18px; }
+      .key { height: 41px; border-radius: 10px; font-size: 18px; }
       .key-clear, .key-submit { font-size: 12px; }
       .quiz-foot { margin-top: 2px; }
       .text-btn { min-height: 40px; margin-block: -4px; padding: 4px 6px; font-size: 11.5px; }
@@ -1697,42 +1702,59 @@
             <span class="buddy-bubble"><b>嗨！我是算算</b>一起闯关吧！</span>
             <div class="buddy-bob">
               <svg class="buddy-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-                <path class="buddy-wing buddy-wing-l" d="M52 118 C30 110 12 124 10 145 C9 158 20 165 34 161 C45 158 54 147 59 132 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path class="buddy-wing buddy-wing-r" d="M148 118 C170 110 188 124 190 145 C191 158 180 165 166 161 C155 158 146 147 141 132 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M54 72 C44 52 44 34 50 24 C66 30 80 42 90 58 Z" fill="#FFB23F" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M146 72 C156 52 156 34 150 24 C134 30 120 42 110 58 Z" fill="#FFB23F" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M78 167 C68 172 66 180 72 184 C82 189 94 184 97 176 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M122 167 C132 172 134 180 128 184 C118 189 106 184 103 176 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M100 38 C138 38 166 64 170 104 C174 146 146 175 100 175 C54 175 26 146 30 104 C34 64 62 38 100 38 Z" fill="#FFD45A" stroke="#273154" stroke-width="5"/>
-                <ellipse cx="100" cy="138" rx="37" ry="29" fill="#FFF6DE" stroke="#273154" stroke-width="4"/>
-                <path d="M100 151 C97 145 88 146 89 154 C90 160 100 166 100 166 C100 166 110 160 111 154 C112 146 103 145 100 151 Z" fill="#FF8FB3" stroke="#273154" stroke-width="3.5" stroke-linejoin="round"/>
-                <ellipse cx="57" cy="122" rx="12" ry="7.5" fill="#FF9FBC" opacity=".7"/>
-                <ellipse cx="143" cy="122" rx="12" ry="7.5" fill="#FF9FBC" opacity=".7"/>
+                <g class="puppy-tail">
+                  <path d="M148 146 C170 146 185 130 180 108" fill="none" stroke="#273154" stroke-width="16" stroke-linecap="round"/>
+                  <path d="M148 146 C170 146 185 130 180 108" fill="none" stroke="#F3B45A" stroke-width="8" stroke-linecap="round"/>
+                </g>
+                <path class="buddy-wing buddy-wing-l" d="M58 56 C38 44 17 58 15 86 C13 112 23 136 43 142 C59 146 67 128 65 104 C64 86 63 68 58 56 Z" fill="#E9A04B" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
+                <path class="buddy-wing buddy-wing-r" d="M142 56 C162 44 183 58 185 86 C187 112 177 136 157 142 C141 146 133 128 135 104 C136 86 137 68 142 56 Z" fill="#E9A04B" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M92 44 C90 31 98 23 108 20 C108 29 113 35 119 42 Z" fill="#FFD27A" stroke="#273154" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M68 140 C58 156 62 176 80 183 C90 187 110 187 120 183 C138 176 142 156 132 140 Z" fill="#F5B95C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
+                <ellipse cx="100" cy="164" rx="26" ry="18" fill="#FFF4D8" stroke="#273154" stroke-width="3.5"/>
+                <ellipse cx="80" cy="180" rx="15" ry="9.5" fill="#FFF4D8" stroke="#273154" stroke-width="4.5"/>
+                <ellipse cx="120" cy="180" rx="15" ry="9.5" fill="#FFF4D8" stroke="#273154" stroke-width="4.5"/>
+                <path d="M75 181 L75 185 M85 181 L85 185 M115 181 L115 185 M125 181 L125 185" stroke="#273154" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+                <path d="M100 40 C138 40 164 62 166 96 C168 128 142 148 100 148 C58 148 32 128 34 96 C36 62 62 40 100 40 Z" fill="#FFD27A" stroke="#273154" stroke-width="5"/>
+                <ellipse cx="74" cy="94" rx="22" ry="23" fill="#F0AD4E" opacity=".6"/>
+                <ellipse cx="100" cy="120" rx="34" ry="24" fill="#FFF7E4" stroke="#E3A85A" stroke-width="2.5"/>
+                <ellipse cx="56" cy="119" rx="11" ry="6" fill="#FF9FBC" opacity=".62"/>
+                <ellipse cx="144" cy="119" rx="11" ry="6" fill="#FF9FBC" opacity=".62"/>
+                <path d="M90 105 Q100 99 110 105 Q110 114 100 117 Q90 114 90 105 Z" fill="#273154" stroke="#273154" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="95" cy="105" rx="3" ry="1.6" fill="#fff" opacity=".7"/>
+                <path d="M66 143 Q100 160 134 143" fill="none" stroke="#273154" stroke-width="12" stroke-linecap="round"/>
+                <path d="M66 143 Q100 160 134 143" fill="none" stroke="#2BB8A8" stroke-width="6.5" stroke-linecap="round"/>
+                <circle cx="100" cy="157" r="9" fill="#FFD45A" stroke="#273154" stroke-width="3.5"/>
+                <path d="M100 151.5 l1.6 3.4 3.7 .4 -2.8 2.4 .8 3.7 -3.3 -1.9 -3.3 1.9 .8 -3.7 -2.8 -2.4 3.7 -.4 Z" fill="#F0643C"/>
                 <g class="mood-normal">
                   <g class="buddy-eyes">
-                    <circle cx="74" cy="94" r="19" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                    <circle cx="126" cy="94" r="19" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                    <circle cx="78" cy="96" r="8.5" fill="#273154"/>
-                    <circle cx="122" cy="96" r="8.5" fill="#273154"/>
-                    <circle cx="81" cy="92.5" r="2.8" fill="#fff"/>
-                    <circle cx="125" cy="92.5" r="2.8" fill="#fff"/>
+                    <circle cx="76" cy="94" r="9.5" fill="#273154"/>
+                    <circle cx="124" cy="94" r="9.5" fill="#273154"/>
+                    <circle cx="79" cy="90.5" r="3.4" fill="#fff"/>
+                    <circle cx="127" cy="90.5" r="3.4" fill="#fff"/>
+                    <circle cx="73" cy="98" r="1.7" fill="#fff" opacity=".9"/>
+                    <circle cx="121" cy="98" r="1.7" fill="#fff" opacity=".9"/>
                   </g>
-                  <path d="M88 108 Q100 102 112 108 Q108 120 100 124 Q92 120 88 108 Z" fill="#F0643C" stroke="#273154" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M100 117 L100 125 M100 125 Q92 133 84 125 M100 125 Q108 133 116 125" fill="none" stroke="#273154" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M93 127 Q100 123 107 127 Q109 140 100 141 Q91 140 93 127 Z" fill="#FF8FB3" stroke="#273154" stroke-width="3" stroke-linejoin="round"/>
                 </g>
                 <g class="mood-happy">
-                  <path d="M56 98 Q74 76 92 98" fill="none" stroke="#273154" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M108 98 Q126 76 144 98" fill="none" stroke="#273154" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M86 104 Q100 96 114 104 Q112 128 100 131 Q88 128 86 104 Z" fill="#F0643C" stroke="#273154" stroke-width="4" stroke-linejoin="round"/>
-                  <path d="M93 123 Q100 117 107 123 Q104 130 100 130 Q96 130 93 123 Z" fill="#FF9FBC"/>
+                  <path d="M58 96 Q76 78 94 96" fill="none" stroke="#273154" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M106 96 Q124 78 142 96" fill="none" stroke="#273154" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M86 122 Q100 132 114 122 Q112 143 100 144 Q88 143 86 122 Z" fill="#8B4A4F" stroke="#273154" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M94 137 Q100 132 106 137 Q104 146 100 146 Q96 146 94 137 Z" fill="#FF9FBC"/>
+                  <ellipse cx="54" cy="116" rx="11" ry="6" fill="#FF9FBC" opacity=".75"/>
+                  <ellipse cx="146" cy="116" rx="11" ry="6" fill="#FF9FBC" opacity=".75"/>
                 </g>
                 <g class="mood-oops">
-                  <circle cx="74" cy="96" r="17" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                  <circle cx="126" cy="96" r="17" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                  <circle cx="76" cy="100" r="6.5" fill="#273154"/>
-                  <circle cx="124" cy="100" r="6.5" fill="#273154"/>
-                  <path d="M58 84 L84 77 M142 84 L116 77" stroke="#273154" stroke-width="4.5" stroke-linecap="round"/>
-                  <ellipse cx="100" cy="112" rx="7" ry="6" fill="#F0643C" stroke="#273154" stroke-width="3.5"/>
-                  <path d="M93 128 Q100 123 107 128" fill="none" stroke="#273154" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="76" cy="95" r="15.5" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
+                  <circle cx="124" cy="95" r="15.5" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
+                  <circle cx="77" cy="99" r="5.6" fill="#273154"/>
+                  <circle cx="123" cy="99" r="5.6" fill="#273154"/>
+                  <circle cx="79" cy="97" r="2" fill="#fff"/>
+                  <circle cx="125" cy="97" r="2" fill="#fff"/>
+                  <path d="M58 84 L82 77 M142 84 L118 77" stroke="#273154" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M91 129 Q100 123 109 129" fill="none" stroke="#273154" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M152 72 C148 80 152 86 158 84 C162 80 158 74 152 72 Z" fill="#7EC8F7" stroke="#273154" stroke-width="3"/>
                 </g>
               </svg>
             </div>
@@ -1832,42 +1854,59 @@
             <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
             <div class="quiz-buddy" aria-hidden="true">
               <svg class="buddy-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-                <path class="buddy-wing buddy-wing-l" d="M52 118 C30 110 12 124 10 145 C9 158 20 165 34 161 C45 158 54 147 59 132 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path class="buddy-wing buddy-wing-r" d="M148 118 C170 110 188 124 190 145 C191 158 180 165 166 161 C155 158 146 147 141 132 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M54 72 C44 52 44 34 50 24 C66 30 80 42 90 58 Z" fill="#FFB23F" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M146 72 C156 52 156 34 150 24 C134 30 120 42 110 58 Z" fill="#FFB23F" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M78 167 C68 172 66 180 72 184 C82 189 94 184 97 176 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M122 167 C132 172 134 180 128 184 C118 189 106 184 103 176 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M100 38 C138 38 166 64 170 104 C174 146 146 175 100 175 C54 175 26 146 30 104 C34 64 62 38 100 38 Z" fill="#FFD45A" stroke="#273154" stroke-width="5"/>
-                <ellipse cx="100" cy="138" rx="37" ry="29" fill="#FFF6DE" stroke="#273154" stroke-width="4"/>
-                <path d="M100 151 C97 145 88 146 89 154 C90 160 100 166 100 166 C100 166 110 160 111 154 C112 146 103 145 100 151 Z" fill="#FF8FB3" stroke="#273154" stroke-width="3.5" stroke-linejoin="round"/>
-                <ellipse cx="57" cy="122" rx="12" ry="7.5" fill="#FF9FBC" opacity=".7"/>
-                <ellipse cx="143" cy="122" rx="12" ry="7.5" fill="#FF9FBC" opacity=".7"/>
+                <g class="puppy-tail">
+                  <path d="M148 146 C170 146 185 130 180 108" fill="none" stroke="#273154" stroke-width="16" stroke-linecap="round"/>
+                  <path d="M148 146 C170 146 185 130 180 108" fill="none" stroke="#F3B45A" stroke-width="8" stroke-linecap="round"/>
+                </g>
+                <path class="buddy-wing buddy-wing-l" d="M58 56 C38 44 17 58 15 86 C13 112 23 136 43 142 C59 146 67 128 65 104 C64 86 63 68 58 56 Z" fill="#E9A04B" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
+                <path class="buddy-wing buddy-wing-r" d="M142 56 C162 44 183 58 185 86 C187 112 177 136 157 142 C141 146 133 128 135 104 C136 86 137 68 142 56 Z" fill="#E9A04B" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M92 44 C90 31 98 23 108 20 C108 29 113 35 119 42 Z" fill="#FFD27A" stroke="#273154" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M68 140 C58 156 62 176 80 183 C90 187 110 187 120 183 C138 176 142 156 132 140 Z" fill="#F5B95C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
+                <ellipse cx="100" cy="164" rx="26" ry="18" fill="#FFF4D8" stroke="#273154" stroke-width="3.5"/>
+                <ellipse cx="80" cy="180" rx="15" ry="9.5" fill="#FFF4D8" stroke="#273154" stroke-width="4.5"/>
+                <ellipse cx="120" cy="180" rx="15" ry="9.5" fill="#FFF4D8" stroke="#273154" stroke-width="4.5"/>
+                <path d="M75 181 L75 185 M85 181 L85 185 M115 181 L115 185 M125 181 L125 185" stroke="#273154" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+                <path d="M100 40 C138 40 164 62 166 96 C168 128 142 148 100 148 C58 148 32 128 34 96 C36 62 62 40 100 40 Z" fill="#FFD27A" stroke="#273154" stroke-width="5"/>
+                <ellipse cx="74" cy="94" rx="22" ry="23" fill="#F0AD4E" opacity=".6"/>
+                <ellipse cx="100" cy="120" rx="34" ry="24" fill="#FFF7E4" stroke="#E3A85A" stroke-width="2.5"/>
+                <ellipse cx="56" cy="119" rx="11" ry="6" fill="#FF9FBC" opacity=".62"/>
+                <ellipse cx="144" cy="119" rx="11" ry="6" fill="#FF9FBC" opacity=".62"/>
+                <path d="M90 105 Q100 99 110 105 Q110 114 100 117 Q90 114 90 105 Z" fill="#273154" stroke="#273154" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="95" cy="105" rx="3" ry="1.6" fill="#fff" opacity=".7"/>
+                <path d="M66 143 Q100 160 134 143" fill="none" stroke="#273154" stroke-width="12" stroke-linecap="round"/>
+                <path d="M66 143 Q100 160 134 143" fill="none" stroke="#2BB8A8" stroke-width="6.5" stroke-linecap="round"/>
+                <circle cx="100" cy="157" r="9" fill="#FFD45A" stroke="#273154" stroke-width="3.5"/>
+                <path d="M100 151.5 l1.6 3.4 3.7 .4 -2.8 2.4 .8 3.7 -3.3 -1.9 -3.3 1.9 .8 -3.7 -2.8 -2.4 3.7 -.4 Z" fill="#F0643C"/>
                 <g class="mood-normal">
                   <g class="buddy-eyes">
-                    <circle cx="74" cy="94" r="19" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                    <circle cx="126" cy="94" r="19" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                    <circle cx="78" cy="96" r="8.5" fill="#273154"/>
-                    <circle cx="122" cy="96" r="8.5" fill="#273154"/>
-                    <circle cx="81" cy="92.5" r="2.8" fill="#fff"/>
-                    <circle cx="125" cy="92.5" r="2.8" fill="#fff"/>
+                    <circle cx="76" cy="94" r="9.5" fill="#273154"/>
+                    <circle cx="124" cy="94" r="9.5" fill="#273154"/>
+                    <circle cx="79" cy="90.5" r="3.4" fill="#fff"/>
+                    <circle cx="127" cy="90.5" r="3.4" fill="#fff"/>
+                    <circle cx="73" cy="98" r="1.7" fill="#fff" opacity=".9"/>
+                    <circle cx="121" cy="98" r="1.7" fill="#fff" opacity=".9"/>
                   </g>
-                  <path d="M88 108 Q100 102 112 108 Q108 120 100 124 Q92 120 88 108 Z" fill="#F0643C" stroke="#273154" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M100 117 L100 125 M100 125 Q92 133 84 125 M100 125 Q108 133 116 125" fill="none" stroke="#273154" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M93 127 Q100 123 107 127 Q109 140 100 141 Q91 140 93 127 Z" fill="#FF8FB3" stroke="#273154" stroke-width="3" stroke-linejoin="round"/>
                 </g>
                 <g class="mood-happy">
-                  <path d="M56 98 Q74 76 92 98" fill="none" stroke="#273154" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M108 98 Q126 76 144 98" fill="none" stroke="#273154" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M86 104 Q100 96 114 104 Q112 128 100 131 Q88 128 86 104 Z" fill="#F0643C" stroke="#273154" stroke-width="4" stroke-linejoin="round"/>
-                  <path d="M93 123 Q100 117 107 123 Q104 130 100 130 Q96 130 93 123 Z" fill="#FF9FBC"/>
+                  <path d="M58 96 Q76 78 94 96" fill="none" stroke="#273154" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M106 96 Q124 78 142 96" fill="none" stroke="#273154" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M86 122 Q100 132 114 122 Q112 143 100 144 Q88 143 86 122 Z" fill="#8B4A4F" stroke="#273154" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M94 137 Q100 132 106 137 Q104 146 100 146 Q96 146 94 137 Z" fill="#FF9FBC"/>
+                  <ellipse cx="54" cy="116" rx="11" ry="6" fill="#FF9FBC" opacity=".75"/>
+                  <ellipse cx="146" cy="116" rx="11" ry="6" fill="#FF9FBC" opacity=".75"/>
                 </g>
                 <g class="mood-oops">
-                  <circle cx="74" cy="96" r="17" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                  <circle cx="126" cy="96" r="17" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                  <circle cx="76" cy="100" r="6.5" fill="#273154"/>
-                  <circle cx="124" cy="100" r="6.5" fill="#273154"/>
-                  <path d="M58 84 L84 77 M142 84 L116 77" stroke="#273154" stroke-width="4.5" stroke-linecap="round"/>
-                  <ellipse cx="100" cy="112" rx="7" ry="6" fill="#F0643C" stroke="#273154" stroke-width="3.5"/>
-                  <path d="M93 128 Q100 123 107 128" fill="none" stroke="#273154" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="76" cy="95" r="15.5" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
+                  <circle cx="124" cy="95" r="15.5" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
+                  <circle cx="77" cy="99" r="5.6" fill="#273154"/>
+                  <circle cx="123" cy="99" r="5.6" fill="#273154"/>
+                  <circle cx="79" cy="97" r="2" fill="#fff"/>
+                  <circle cx="125" cy="97" r="2" fill="#fff"/>
+                  <path d="M58 84 L82 77 M142 84 L118 77" stroke="#273154" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M91 129 Q100 123 109 129" fill="none" stroke="#273154" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M152 72 C148 80 152 86 158 84 C162 80 158 74 152 72 Z" fill="#7EC8F7" stroke="#273154" stroke-width="3"/>
                 </g>
               </svg>
               <span class="buddy-spark s1">✦</span>
@@ -1936,44 +1975,61 @@
           </div>
           <div class="result-buddy" aria-hidden="true">
             <svg class="buddy-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-              <path class="buddy-wing buddy-wing-l" d="M52 118 C30 110 12 124 10 145 C9 158 20 165 34 161 C45 158 54 147 59 132 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-              <path class="buddy-wing buddy-wing-r" d="M148 118 C170 110 188 124 190 145 C191 158 180 165 166 161 C155 158 146 147 141 132 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M54 72 C44 52 44 34 50 24 C66 30 80 42 90 58 Z" fill="#FFB23F" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M146 72 C156 52 156 34 150 24 C134 30 120 42 110 58 Z" fill="#FFB23F" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M78 167 C68 172 66 180 72 184 C82 189 94 184 97 176 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M122 167 C132 172 134 180 128 184 C118 189 106 184 103 176 Z" fill="#F0643C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M100 38 C138 38 166 64 170 104 C174 146 146 175 100 175 C54 175 26 146 30 104 C34 64 62 38 100 38 Z" fill="#FFD45A" stroke="#273154" stroke-width="5"/>
-              <ellipse cx="100" cy="138" rx="37" ry="29" fill="#FFF6DE" stroke="#273154" stroke-width="4"/>
-              <path d="M100 151 C97 145 88 146 89 154 C90 160 100 166 100 166 C100 166 110 160 111 154 C112 146 103 145 100 151 Z" fill="#FF8FB3" stroke="#273154" stroke-width="3.5" stroke-linejoin="round"/>
-              <ellipse cx="57" cy="122" rx="12" ry="7.5" fill="#FF9FBC" opacity=".7"/>
-              <ellipse cx="143" cy="122" rx="12" ry="7.5" fill="#FF9FBC" opacity=".7"/>
-              <g class="mood-normal">
-                <g class="buddy-eyes">
-                  <circle cx="74" cy="94" r="19" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                  <circle cx="126" cy="94" r="19" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                  <circle cx="78" cy="96" r="8.5" fill="#273154"/>
-                  <circle cx="122" cy="96" r="8.5" fill="#273154"/>
-                  <circle cx="81" cy="92.5" r="2.8" fill="#fff"/>
-                  <circle cx="125" cy="92.5" r="2.8" fill="#fff"/>
+                <g class="puppy-tail">
+                  <path d="M148 146 C170 146 185 130 180 108" fill="none" stroke="#273154" stroke-width="16" stroke-linecap="round"/>
+                  <path d="M148 146 C170 146 185 130 180 108" fill="none" stroke="#F3B45A" stroke-width="8" stroke-linecap="round"/>
                 </g>
-                <path d="M88 108 Q100 102 112 108 Q108 120 100 124 Q92 120 88 108 Z" fill="#F0643C" stroke="#273154" stroke-width="4" stroke-linejoin="round"/>
-              </g>
-              <g class="mood-happy">
-                <path d="M56 98 Q74 76 92 98" fill="none" stroke="#273154" stroke-width="6" stroke-linecap="round"/>
-                <path d="M108 98 Q126 76 144 98" fill="none" stroke="#273154" stroke-width="6" stroke-linecap="round"/>
-                <path d="M86 104 Q100 96 114 104 Q112 128 100 131 Q88 128 86 104 Z" fill="#F0643C" stroke="#273154" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M93 123 Q100 117 107 123 Q104 130 100 130 Q96 130 93 123 Z" fill="#FF9FBC"/>
-              </g>
-              <g class="mood-oops">
-                <circle cx="74" cy="96" r="17" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                <circle cx="126" cy="96" r="17" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
-                <circle cx="76" cy="100" r="6.5" fill="#273154"/>
-                <circle cx="124" cy="100" r="6.5" fill="#273154"/>
-                <path d="M58 84 L84 77 M142 84 L116 77" stroke="#273154" stroke-width="4.5" stroke-linecap="round"/>
-                <ellipse cx="100" cy="112" rx="7" ry="6" fill="#F0643C" stroke="#273154" stroke-width="3.5"/>
-                <path d="M93 128 Q100 123 107 128" fill="none" stroke="#273154" stroke-width="4" stroke-linecap="round"/>
-              </g>
-            </svg>
+                <path class="buddy-wing buddy-wing-l" d="M58 56 C38 44 17 58 15 86 C13 112 23 136 43 142 C59 146 67 128 65 104 C64 86 63 68 58 56 Z" fill="#E9A04B" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
+                <path class="buddy-wing buddy-wing-r" d="M142 56 C162 44 183 58 185 86 C187 112 177 136 157 142 C141 146 133 128 135 104 C136 86 137 68 142 56 Z" fill="#E9A04B" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M92 44 C90 31 98 23 108 20 C108 29 113 35 119 42 Z" fill="#FFD27A" stroke="#273154" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M68 140 C58 156 62 176 80 183 C90 187 110 187 120 183 C138 176 142 156 132 140 Z" fill="#F5B95C" stroke="#273154" stroke-width="5" stroke-linejoin="round"/>
+                <ellipse cx="100" cy="164" rx="26" ry="18" fill="#FFF4D8" stroke="#273154" stroke-width="3.5"/>
+                <ellipse cx="80" cy="180" rx="15" ry="9.5" fill="#FFF4D8" stroke="#273154" stroke-width="4.5"/>
+                <ellipse cx="120" cy="180" rx="15" ry="9.5" fill="#FFF4D8" stroke="#273154" stroke-width="4.5"/>
+                <path d="M75 181 L75 185 M85 181 L85 185 M115 181 L115 185 M125 181 L125 185" stroke="#273154" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+                <path d="M100 40 C138 40 164 62 166 96 C168 128 142 148 100 148 C58 148 32 128 34 96 C36 62 62 40 100 40 Z" fill="#FFD27A" stroke="#273154" stroke-width="5"/>
+                <ellipse cx="74" cy="94" rx="22" ry="23" fill="#F0AD4E" opacity=".6"/>
+                <ellipse cx="100" cy="120" rx="34" ry="24" fill="#FFF7E4" stroke="#E3A85A" stroke-width="2.5"/>
+                <ellipse cx="56" cy="119" rx="11" ry="6" fill="#FF9FBC" opacity=".62"/>
+                <ellipse cx="144" cy="119" rx="11" ry="6" fill="#FF9FBC" opacity=".62"/>
+                <path d="M90 105 Q100 99 110 105 Q110 114 100 117 Q90 114 90 105 Z" fill="#273154" stroke="#273154" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="95" cy="105" rx="3" ry="1.6" fill="#fff" opacity=".7"/>
+                <path d="M66 143 Q100 160 134 143" fill="none" stroke="#273154" stroke-width="12" stroke-linecap="round"/>
+                <path d="M66 143 Q100 160 134 143" fill="none" stroke="#2BB8A8" stroke-width="6.5" stroke-linecap="round"/>
+                <circle cx="100" cy="157" r="9" fill="#FFD45A" stroke="#273154" stroke-width="3.5"/>
+                <path d="M100 151.5 l1.6 3.4 3.7 .4 -2.8 2.4 .8 3.7 -3.3 -1.9 -3.3 1.9 .8 -3.7 -2.8 -2.4 3.7 -.4 Z" fill="#F0643C"/>
+                <g class="mood-normal">
+                  <g class="buddy-eyes">
+                    <circle cx="76" cy="94" r="9.5" fill="#273154"/>
+                    <circle cx="124" cy="94" r="9.5" fill="#273154"/>
+                    <circle cx="79" cy="90.5" r="3.4" fill="#fff"/>
+                    <circle cx="127" cy="90.5" r="3.4" fill="#fff"/>
+                    <circle cx="73" cy="98" r="1.7" fill="#fff" opacity=".9"/>
+                    <circle cx="121" cy="98" r="1.7" fill="#fff" opacity=".9"/>
+                  </g>
+                  <path d="M100 117 L100 125 M100 125 Q92 133 84 125 M100 125 Q108 133 116 125" fill="none" stroke="#273154" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M93 127 Q100 123 107 127 Q109 140 100 141 Q91 140 93 127 Z" fill="#FF8FB3" stroke="#273154" stroke-width="3" stroke-linejoin="round"/>
+                </g>
+                <g class="mood-happy">
+                  <path d="M58 96 Q76 78 94 96" fill="none" stroke="#273154" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M106 96 Q124 78 142 96" fill="none" stroke="#273154" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M86 122 Q100 132 114 122 Q112 143 100 144 Q88 143 86 122 Z" fill="#8B4A4F" stroke="#273154" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M94 137 Q100 132 106 137 Q104 146 100 146 Q96 146 94 137 Z" fill="#FF9FBC"/>
+                  <ellipse cx="54" cy="116" rx="11" ry="6" fill="#FF9FBC" opacity=".75"/>
+                  <ellipse cx="146" cy="116" rx="11" ry="6" fill="#FF9FBC" opacity=".75"/>
+                </g>
+                <g class="mood-oops">
+                  <circle cx="76" cy="95" r="15.5" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
+                  <circle cx="124" cy="95" r="15.5" fill="#FFFDF8" stroke="#273154" stroke-width="4.5"/>
+                  <circle cx="77" cy="99" r="5.6" fill="#273154"/>
+                  <circle cx="123" cy="99" r="5.6" fill="#273154"/>
+                  <circle cx="79" cy="97" r="2" fill="#fff"/>
+                  <circle cx="125" cy="97" r="2" fill="#fff"/>
+                  <path d="M58 84 L82 77 M142 84 L118 77" stroke="#273154" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M91 129 Q100 123 109 129" fill="none" stroke="#273154" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M152 72 C148 80 152 86 158 84 C162 80 158 74 152 72 Z" fill="#7EC8F7" stroke="#273154" stroke-width="3"/>
+                </g>
+              </svg>
           </div>
         </section>
 
