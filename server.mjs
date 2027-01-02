@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 口算小达人 HTTP 服务
+ * 数学小达人 HTTP 服务
  * 仅使用 Node.js 内置模块，无第三方依赖。
  *
  * 用法：
@@ -128,7 +128,7 @@ server.on('error', (error) => {
 
 server.listen(PORT, HOST, () => {
   const shownHost = HOST === '0.0.0.0' || HOST === '::' ? '127.0.0.1' : HOST;
-  console.log(`口算小达人服务已启动（监听 ${HOST}:${PORT}）`);
+  console.log(`数学小达人服务已启动（监听 ${HOST}:${PORT}）`);
   console.log(`  本机访问：http://${shownHost}:${PORT}/`);
   if (HOST === '0.0.0.0' || HOST === '::') {
     for (const interfaces of Object.values(os.networkInterfaces())) {

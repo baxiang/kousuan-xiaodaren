@@ -2,7 +2,7 @@
   "name": "kousuan-xiaodaren",
   "version": "1.0.0",
   "private": true,
-  "description": "口算小达人：二年级 100 以内加减乘除、1 分钟 10 题挑战的本地 Web 服务",
+  "description": "数学小达人 · 二年级上册口算、说理和操作三关练习",
   "type": "module",
   "scripts": {
     "start": "node server.mjs"
